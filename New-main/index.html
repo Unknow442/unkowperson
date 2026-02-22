@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Feedback System - Login</title>
+    <link rel="stylesheet" href="sample.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="config.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container animate__animated animate__fadeIn">
+            <form id="loginForm">
+                <h1>STORE LOGIN</h1>
+
+                <div class="form-group">
+                    <input type="text" id="storeId" placeholder=" " required>
+                    <label for="storeId">STORE ID</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="password" placeholder=" " required>
+                    <label for="password">PASSWORD</label>
+                </div>
+
+                <!-- ✅ Checkbox added -->
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="termsCheckbox" required>
+                    <label for="termsCheckbox">The developer is not responsible the user is fully responsible for use</label>
+                </div>
+
+                <button type="submit" class="btn">Login</button>
+
+                <p class="toggle-text"><a href="#" id="showSignup"></a></p>  
+
+                <p>Please Contact Admin </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="sample.js"></script>
+</body>
+</html>

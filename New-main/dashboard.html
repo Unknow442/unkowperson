@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="config.js"></script>
+    <style>
+        .copy-button {
+            padding: 4px 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        .copy-button:hover:not(:disabled) {
+            background-color: #218838;
+            transform: translateY(-1px);
+        }
+        .copy-button:disabled {
+            background-color: #dc3545 !important;
+            opacity: 0.8;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Store Dashboard</h1>
+            <div class="header-actions">
+                <div class="header">WELCOME</div>
+                <button id="logoutBtn" class="btn logout-btn">LOGOUT</button>
+            </div>
+        </header>
+        
+        <div class="store-info-container">
+            <div class="store-card">
+                <div class="store-card-header">
+    <h2>Store Information</h2>
+    <div class="status-container">
+        <span class="store-status" id="storeStatusDisplay">Loading status...</span>
+    </div>
+</div>
+                
+                <div class="store-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Store Name:</span>
+                        <span class="detail-value" id="storeNameDisplay">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Store ID:</span>
+                        <span class="detail-value" id="storeIdDisplay">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Champs ID:</span>
+                        <span class="detail-value" id="champsIdDisplay">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Manager:</span>
+                        <span class="detail-value" id="managerNameDisplay">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Phone:</span>
+                        <span class="detail-value" id="phoneDisplay">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recent-activity">
+            <h2>Link Generator</h2>
+            <div id="inactiveWarning" class="inactive-warning" style="display: none;">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>This store is currently inactive. Please contact Admin if it needs to be activated.</span>
+    </div>
+            <div class="link-generator-model">
+                <div class="container">
+                    <h1>Survey Link Generator</h1>
+                    <input type="file" id="fileInput" accept=".xlsx, .xls">
+                    <table id="linkTable">
+                        <thead>
+                            <tr>
+                                <th>Receipt No.</th>
+                                <th>Sales Type</th>
+                                <th>Action</th>
+                                <!-- Hidden columns for data storage -->
+                                <th style="display: none;">Survey Model</th>
+                                <th style="display: none;">Generated Link</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <button class="copy-all-button" onclick="copyLinks()">Copy All Links</button>
+                </div>
+            
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
